@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy-50: #fdf4f6;
+  --color-burgundy-100: #f9e6ea;
+  --color-burgundy-200: #f0c7d1;
+  --color-burgundy-300: #df99ab;
+  --color-burgundy-400: #c55f7b;
+  --color-burgundy-500: #9f3150;
+  --color-burgundy-600: #7d1e3a;
+  --color-burgundy-700: #5a182b;
+  --color-burgundy-800: #471121;
+  --color-burgundy-900: #3d0e1c;
+  --color-burgundy-950: #21060e;
+
+  --color-gold-50: #fcf9f0;
+  --color-gold-100: #f6eed5;
+  --color-gold-200: #ecdaac;
+  --color-gold-300: #e2c27d;
+  --color-gold-400: #d4b062;
+  --color-gold-500: #c8a055;
+  --color-gold-600: #a98233;
+  --color-gold-700: #856224;
+  --color-gold-800: #694d1e;
+
+  --color-ivory: #faf7f2;
+  --color-blush: #f3ece4;
+  --color-ink: #2b131a;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --shadow-soft: 0 14px 40px -14px rgb(61 14 28 / 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-burgundy-700 text-ivory;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(90 24 43 / 0.3) transparent;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.35s ease both;
+}
